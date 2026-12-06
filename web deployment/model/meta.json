@@ -1,0 +1,29 @@
+{
+  "features": [
+    "amount",
+    "hour",
+    "txn_last_hour",
+    "avg_spending",
+    "distance_km",
+    "is_international",
+    "merchant_category"
+  ],
+  "categories": [
+    "Grocery",
+    "Food & Dining",
+    "Fuel",
+    "Utilities",
+    "Entertainment",
+    "Shopping",
+    "Travel",
+    "Electronics",
+    "Jewellery"
+  ],
+  "threshold": 0.16574017703533173,
+  "base_rate": 0.0509,
+  "metrics": {
+    "roc_auc": 0.8297478730833212,
+    "pr_auc": 0.3038286187650644,
+    "threshold": 0.16574017703533173
+  }
+}

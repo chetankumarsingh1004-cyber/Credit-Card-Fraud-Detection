@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transaction fraud check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <h1>Transaction fraud check</h1>
+    <p>Enter the details of a card transaction. The model says whether it looks fraudulent, and SHAP shows which details drove the decision.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="form-title">
+      <h2 id="form-title">Transaction details</h2>
+
+      <form id="check-form" novalidate>
+        <div class="field">
+          <label for="amount">Transaction amount</label>
+          <div class="input-wrap">
+            <span class="prefix" aria-hidden="true">₹</span>
+            <input id="amount" name="amount" type="number" min="1" step="any" inputmode="decimal" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="avg_spending">Average spending per transaction</label>
+          <div class="input-wrap">
+            <span class="prefix" aria-hidden="true">₹</span>
+            <input id="avg_spending" name="avg_spending" type="number" min="1" step="any" inputmode="decimal" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="hour">Transaction hour</label>
+            <div class="input-wrap">
+              <input id="hour" name="hour" type="number" min="0" max="23" step="1" inputmode="numeric" required>
+              <span class="suffix" aria-hidden="true">0–23</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="txn_last_hour">Transactions in the last hour</label>
+            <input id="txn_last_hour" name="txn_last_hour" type="number" min="0" step="1" inputmode="numeric" required>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="distance_km">Distance from usual location</label>
+          <div class="input-wrap">
+            <input id="distance_km" name="distance_km" type="number" min="0" step="any" inputmode="decimal" required>
+            <span class="suffix" aria-hidden="true">km</span>
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>International transaction</legend>
+          <div class="segmented">
+            <input type="radio" id="intl-no" name="is_international" value="0" checked>
+            <label for="intl-no">No</label>
+            <input type="radio" id="intl-yes" name="is_international" value="1">
+            <label for="intl-yes">Yes</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="merchant_category">Merchant category</label>
+          <select id="merchant_category" name="merchant_category" required>
+            {% for c in categories %}
+            <option value="{{ c }}">{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+
+        <button type="submit" id="submit-btn" class="primary">Check transaction</button>
+
+        <div class="examples">
+          <span>Fill with an example:</span>
+          <button type="button" class="link" data-preset="normal">Normal purchase</button>
+          <button type="button" class="link" data-preset="suspicious">Suspicious purchase</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
+      <h2 id="result-title">Result</h2>
+      <div id="result">
+        <p class="empty">Enter a transaction and select <strong>Check transaction</strong>. You'll get a verdict, the fraud probability, and the details that pushed the score up or down.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
