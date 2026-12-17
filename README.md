@@ -1,12 +1,13 @@
-#Live demo
-Live demo link -  https://credit-card-fraud-detection-am73.onrender.com
-
 
 # Credit Card Fraud Detection Using Machine Learning
 
 An end-to-end Machine Learning project designed to identify fraudulent credit card transactions using classification algorithms and techniques for handling highly imbalanced datasets.
 
 The project focuses on detecting suspicious transactions while minimizing incorrect predictions and improving fraud detection performance.
+
+# Live Demo
+Click here to try the Project:
+https://credit-card-fraud-detection-am73.onrender.com
 
 # Problem Statement
 
